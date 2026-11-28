@@ -34,6 +34,36 @@
       "type": "video",
       "options": { "videoUrl": "{{ videoSample }}", "duration": 1 },
       "look": "soft-vignette"
+    },
+    {
+      "name": "golden_hour_clip",
+      "type": "video",
+      "options": { "videoUrl": "{{ videoSample }}", "duration": 1 },
+      "look": "golden-hour"
+    },
+    {
+      "name": "cyberpunk_clip",
+      "type": "video",
+      "options": { "videoUrl": "{{ videoSample }}", "duration": 1 },
+      "look": "cyberpunk"
+    },
+    {
+      "name": "vaporwave_clip",
+      "type": "video",
+      "options": { "videoUrl": "{{ videoSample }}", "duration": 1 },
+      "look": "vaporwave"
+    },
+    {
+      "name": "bleach_bypass_clip",
+      "type": "video",
+      "options": { "videoUrl": "{{ videoSample }}", "duration": 1 },
+      "look": "bleach-bypass"
+    },
+    {
+      "name": "classic_chrome_clip",
+      "type": "video",
+      "options": { "videoUrl": "{{ videoSample }}", "duration": 1 },
+      "look": "classic-chrome"
     }
   ]
 }
