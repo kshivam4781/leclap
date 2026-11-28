@@ -64,6 +64,27 @@ const LOOK_TABLE: Record<string, LookEntry> = {
     { type: 'noise', value: 'alls=6:allf=t' },
   ],
   'soft-vignette': [{ type: 'vignette', value: 'angle=PI/5' }],
+  // Stylized looks (Phase 5): same LGPL/on-device-safe contract as Phase 4 above (no eq/geq/boxblur) —
+  // built from colorbalance/curves/hue/colorchannelmixer/gblur so Node and on-device render identically
+  // (unlike the `eq`/`curves` family above, which only matches via the device-side eq→lutyuv rewrite).
+  'golden-hour': [{ type: 'colorbalance', value: 'rh=0.08:gh=0.02:rm=0.06:gm=0.02:bm=-0.04' }],
+  cyberpunk: [
+    { type: 'colorbalance', value: 'rs=-0.06:bs=0.08:rh=0.08:bh=0.06' },
+    { type: 'curves', value: 'preset=darker' },
+  ],
+  vaporwave: [
+    { type: 'colorbalance', value: 'gs=0.02:bs=0.08:rh=0.09:bh=0.04' },
+    { type: 'curves', value: 'preset=linear_contrast' },
+    { type: 'gblur', value: 'sigma=0.6' },
+  ],
+  'bleach-bypass': [
+    { type: 'hue', value: 's=0.3' },
+    { type: 'curves', value: 'preset=strong_contrast' },
+  ],
+  'classic-chrome': [
+    { type: 'colorchannelmixer', value: 'rr=0.92:gg=1:bb=0.92' },
+    { type: 'colorbalance', value: 'rs=-0.03:bs=0.05' },
+  ],
 };
 
 /**
