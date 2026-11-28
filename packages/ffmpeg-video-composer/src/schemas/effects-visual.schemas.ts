@@ -42,6 +42,12 @@ export const LOOK_PRESETS = [
   'sketch',
   'glitch',
   'soft-vignette',
+  // Stylized looks (Phase 5), same LGPL/on-device-safe contract as Phase 4 — see looks.ts LOOK_TABLE.
+  'golden-hour',
+  'cyberpunk',
+  'vaporwave',
+  'bleach-bypass',
+  'classic-chrome',
 ] as const;
 
 /** The look presets backed by a generated `.cube` (lut3d): the only ones `strength` can blend. */
