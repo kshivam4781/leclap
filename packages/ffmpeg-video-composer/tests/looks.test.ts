@@ -125,6 +125,41 @@ describe('lookToFilters', () => {
   it('soft-vignette: single vignette filter', () => {
     expect(lookToFilters('soft-vignette')).toEqual<Filter[]>([{ type: 'vignette', value: 'angle=PI/5' }]);
   });
+
+  it('golden-hour: single colorbalance warming highlights and lifting orange mids', () => {
+    expect(lookToFilters('golden-hour')).toEqual<Filter[]>([
+      { type: 'colorbalance', value: 'rh=0.08:gh=0.02:rm=0.06:gm=0.02:bm=-0.04' },
+    ]);
+  });
+
+  it('cyberpunk: cyan/magenta split-tone colorbalance + darker curves for crushed blacks', () => {
+    expect(lookToFilters('cyberpunk')).toEqual<Filter[]>([
+      { type: 'colorbalance', value: 'rs=-0.06:bs=0.08:rh=0.08:bh=0.06' },
+      { type: 'curves', value: 'preset=darker' },
+    ]);
+  });
+
+  it('vaporwave: teal/pink colorbalance + linear_contrast curves + soft gblur', () => {
+    expect(lookToFilters('vaporwave')).toEqual<Filter[]>([
+      { type: 'colorbalance', value: 'gs=0.02:bs=0.08:rh=0.09:bh=0.04' },
+      { type: 'curves', value: 'preset=linear_contrast' },
+      { type: 'gblur', value: 'sigma=0.6' },
+    ]);
+  });
+
+  it('bleach-bypass: partial desaturation hue + strong_contrast curves', () => {
+    expect(lookToFilters('bleach-bypass')).toEqual<Filter[]>([
+      { type: 'hue', value: 's=0.3' },
+      { type: 'curves', value: 'preset=strong_contrast' },
+    ]);
+  });
+
+  it('classic-chrome: muted red/blue colorchannelmixer + cool-shadows colorbalance', () => {
+    expect(lookToFilters('classic-chrome')).toEqual<Filter[]>([
+      { type: 'colorchannelmixer', value: 'rr=0.92:gg=1:bb=0.92' },
+      { type: 'colorbalance', value: 'rs=-0.03:bs=0.05' },
+    ]);
+  });
 });
 
 // ---------------------------------------------------------------------------
